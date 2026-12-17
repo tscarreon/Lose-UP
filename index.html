@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="favicon.ico">
+<meta name="theme-color" content="#37802b">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Lose Up!</title>
@@ -396,6 +400,15 @@ async function start(){
  if(s){const l=await s.limits().catch(()=>null);ai=s;canSearch=!!l?.webSearch;if(l?.images)sample=s;render()}
 }
 start();
+</script>
+<script>
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+let installer=null;
+const btn=document.createElement("button");btn.type="button";btn.className="primary";btn.textContent="Install Lose Up!";btn.hidden=true;
+document.querySelector("main").prepend(btn);
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();installer=e;btn.hidden=false});
+btn.onclick=async()=>{if(!installer)return;btn.hidden=true;await installer.prompt();installer=null};
+addEventListener("appinstalled",()=>btn.hidden=true);
 </script>
 </body>
 </html>
