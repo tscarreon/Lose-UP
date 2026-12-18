@@ -9,9 +9,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Lose Up!</title>
-<meta name="claude:search" content="Lose Up! is a weight loss app with a burger logo that calculates daily calories, protein, carbs and fat from your body details, gives a daily exercise plan, and logs food by hand or from a meal photo, tracks weight and exercise, scores healthy habits like a game with streaks, levels and badges, and has an AI coach that plans around your goal date. Also a TDEE, macro calculator or workout tracker.">
+<meta name="claude:search" content="Lose Up! is a weight loss app that calculates daily calories, protein, carbs and fat from your body details, gives a daily exercise plan, and logs food by hand or from a meal photo, tracks weight and exercise, scores healthy habits like a game with streaks, levels and badges, and has an AI coach that plans around your goal date. Also a TDEE, macro calculator or workout tracker.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&family=Sora:wght@700;800&display=swap">
 <style>
 /* layout: one narrow column, tabs: Today / Week / Progress / Me */
 :root{--bg:#eef0ee;--card:#fff;--fg:#1f2420;--mute:#656d66;--line:#e1e4e1;--accent:#37802b;--on:#fff;--p:#c0447a;--c:#b7791f;--f:#3867c9;--warn:#a4371f}
@@ -50,7 +50,18 @@ nav button{font-size:12px;overflow:hidden;color:var(--mute);min-height:44px}nav 
 .plus{border:0;color:var(--accent);font-weight:600;text-align:left}
 .avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;background:var(--bg);display:grid;place-items:center;font-size:52px;margin:auto}
 header{position:relative}#headpic{position:absolute;right:16px;top:50%;translate:0 -50%;width:38px;height:38px;border-radius:50%;object-fit:cover}
-h1 .logo{width:40px;height:40px;flex:none}header h1{display:flex;align-items:center;justify-content:center;gap:10px}
+h1 .logo{width:40px;height:40px;flex:none}header h1{font:800 27px/1 Sora,"Space Grotesk",system-ui,sans-serif;letter-spacing:-.03em}header h1 b{color:#e4ff4f;font-weight:800}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;text-align:left}
+header h1{justify-content:flex-start;font-size:20px;gap:8px;min-width:0}header h1 .logo{width:34px;height:34px}
+header nav{position:static;display:flex;gap:2px;background:transparent;border:0;border-radius:0;padding:0;margin-left:auto;flex:none}
+header nav button{min-height:0;width:34px;height:34px;padding:0;border-radius:10px;font-size:18px;color:var(--on);box-shadow:none;display:grid;place-items:center;background:transparent;border:0}
+header nav button[aria-selected=true]{background:rgba(255,255,255,.88);box-shadow:none}
+main{padding-block:14px 40px}#toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+header{flex-wrap:wrap;row-gap:10px;padding-bottom:6px}header h1{white-space:nowrap;font-size:24px}
+header nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%;margin:0 0 0;gap:2px}
+header nav button{width:auto;height:auto;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:20px;line-height:1.1;border-radius:10px}
+header nav .lbl{font:600 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.01em}
+header nav button[aria-selected=true]{color:#14231d}header h1{display:flex;align-items:center;justify-content:center;gap:10px}
 .hero{align-items:center;text-align:center}
 .ring{width:160px;height:160px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--v)*1%),var(--line) 0);display:grid;place-items:center}
 .ring>div{width:132px;height:132px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -75,13 +86,15 @@ h1 .logo{width:40px;height:40px;flex:none}header h1{display:flex;align-items:cen
 </head>
 <body>
 <main>
-<header><h1><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><path d="M9 21c0-8 7-12 15-12s15 4 15 12z" fill="#e89a3c"/><g fill="#fff3d6"><ellipse cx="18" cy="15" rx="1.6" ry="1"/><ellipse cx="25" cy="13" rx="1.6" ry="1"/><ellipse cx="31" cy="16" rx="1.6" ry="1"/></g><path d="M8 24q4-3 8 0t8 0 8 0 8 0v2H8z" fill="#5fae3f"/><path d="M10 26h28l-7 5-4-3H10z" fill="#ffd23f"/><rect x="9" y="28" width="30" height="6" rx="3" fill="#7a4326"/><path d="M10 35h28c0 3-3 5-6 5H16c-3 0-6-2-6-5z" fill="#e89a3c"/></svg>Lose Up!</h1><img id="headpic" alt="" hidden></header>
+<header><h1><svg class="logo" viewBox="0 0 1024 1024" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f5a3a"/><stop offset="1" stop-color="#06301f"/></linearGradient></defs><rect width="1024" height="1024" rx="230" fill="url(#lg)"/><g transform="translate(512 512) scale(1.05) translate(-540 -500)" stroke-linejoin="round" stroke-width="12">
+<path d="M390 430H570V630H830L740 810H390Z" fill="#ffffff" stroke="#ffffff"/>
+<path d="M570 630H830L795 695H570Z" fill="#ffffff" stroke="#ffffff"/>
+<path d="M480 180L650 400H310Z" fill="#c8f542" stroke="#c8f542"/></g></svg><span>Lose <b>Up!</b></span></h1><nav id="nav" aria-label="Sections"></nav><img id="headpic" alt="" hidden></header>
 <div id="view" style="display:flex;flex-direction:column;gap:14px"></div>
 <div class="mute" id="status">Loading your saved data…</div>
 <div class="mute">These are estimates from standard formulas, not medical advice. Talk to a doctor first if you are pregnant or breastfeeding, have diabetes, heart, kidney or joint problems, or have had an eating disorder. Stop exercising if you feel chest pain or dizziness.</div>
 </main>
 <div id="toast" role="status" hidden></div>
-<nav id="nav" aria-label="Sections"></nav>
 <script>
 const EXAMPLE={sex:"male",age:30,height:175,weight:85,target:75,activity:1.375,pace:0.5,level:"beginner",place:"home",units:"metric"};
 const FOODS=[["Cooked rice, 1 bowl (150 g)",4,42,0],["Egg, 1 large",6,0,5],["Chicken breast, 100 g cooked",31,0,4],["Fish, 100 g cooked",22,0,5],["Lean beef, 100 g cooked",26,0,10],["Firm tofu, 100 g",14,3,8],["Milk, 250 ml",8,12,8],["Greek yogurt, plain, 170 g",17,6,1],["Oats, 40 g dry",5,27,3],["Bread, 1 slice",4,14,1],["Banana",1,27,0],["Vegetables, 1 plate",3,10,0],["Cooking oil, 1 tbsp",0,0,14],["Peanuts, 30 g",8,5,14]];
@@ -137,7 +150,7 @@ function today_(){
  <section><div class="donuts">${[["Fat",t.f,c.fat,"f","🥑"],["Carbs",t.c,c.carbs,"c","🍚"],["Protein",t.p,c.protein,"p","🍗"]].map(([n,v,g,col,i])=>`<div><div class="donut" style="--v:${Math.min(100,v/g*100||0)};--col:var(--${col})"><span aria-hidden="true">${i}</span></div><span class="mute">${n}</span></div>`).join("")}</div>
  <div class="sum">${cell("Fat (g)",t.f,c.fat)}${cell("Carbs (g)",t.c,c.carbs)}${cell("Prot (g)",t.p,c.protein)}${cell("Calories",t.k,c.kcal)}</div>
  <div class="bar"><i style="width:${Math.min(100,t.k/c.kcal*100)}%;background:var(--${left<0?"warn":"accent"})"></i></div>${d.ex?.length?`<div class="row"><span>Exercise burned</span><span class="num">${d.ex.reduce((a,x)=>a+x.kcal,0)} kcal</span></div>`:""}<div class="row"><span>${Math.abs(left)} kcal ${left<0?"over":"left"}</span><span class="mute">${r(t.k/c.kcal*100)}% of daily target</span></div></section>
- <section>${sample?`<label>Add scan to<select id="scanTo">${MEALS.map(m=>`<option ${m===(scanTo||nowMeal())?"selected":""}>${m}</option>`).join("")}</select></label><label class="scan ${scanning?"busy":""}">${scanning?"Reading your photo…":"Scan a meal or nutrition label"}<input type="file" id="photo" accept="image/*" ${scanning?"disabled":""}></label><div class="mute">Claude reads labels or estimates meals. It uses your Claude usage, so check the result.</div>`:'<div class="mute">Photo scan is not available in this view. Open the app in Claude while signed in, or add food below.</div>'}
+ <section>${sample?`<label>Add scan to<select id="scanTo">${MEALS.map(m=>`<option ${m===(scanTo||nowMeal())?"selected":""}>${m}</option>`).join("")}</select></label><label class="scan ${scanning?"busy":""}">${scanning?"Reading your photo…":"Scan a meal or nutrition label"}<input type="file" id="photo" accept="image/*" ${scanning?"disabled":""}></label><div class="mute">Claude reads labels or estimates meals. It uses your Claude usage, so check the result.</div>`:ocrUI()}
  <div role="status">${esc(scanMsg)}</div>
  ${scan&&lastScan.label?`<label>Servings eaten${lastScan.serving?" (1 serving = "+esc(lastScan.serving)+")":""}<input id="servings" type="number" min="0.25" max="20" step="0.25" inputmode="decimal" value="${lastScan.servings}"></label>`:""}
  ${scan?'<button data-undo="1">Undo this scan</button>':""}</section>
@@ -438,6 +451,37 @@ document.addEventListener("submit",e=>{if(e.target.getAttribute("id")!=="server"
  try{localStorage.setItem("loseup-server",JSON.stringify({url:$("#srv").value.trim(),code:$("#code").value}))}catch(x){}
  ai=null;REMOTE=false;useServer();coachMsg="";render()});
 setInterval(()=>{if(!ready)return;roll();if(tab==="home"&&!document.hidden)render();notify()},6e5);
+/* Free nutrition label reader (runs in the browser with OCR, no account) */
+let ocr=null,ocrMsg="",ocrBusy=false;
+function parseLabel(t){
+ const n=(re)=>{const m=t.match(re);return m?Math.round(parseFloat(m[1].replace(",","."))*10)/10:""};
+ const fix=t.replace(/[Oo](?=\s*g\b)/g,"0");
+ const g=re=>{const m=fix.match(re);return m?Math.round(parseFloat(m[1].replace(",","."))*10)/10:""};
+ const sv=t.match(/serving\s*size[:\s]*([^\n]{1,40})/i);
+ return{name:"Packaged food",serving:sv?sv[1].trim():"",kcal:n(/calories(?!\s*from)[^\d\n]{0,12}(\d{1,4})/i),
+  p:g(/protein[^\d\n]{0,8}(\d+(?:[.,]\d+)?)\s*g/i),c:g(/(?:total\s*)?carbo\w*[^\d\n]{0,8}(\d+(?:[.,]\d+)?)\s*g/i),f:g(/total\s*fat[^\d\n]{0,8}(\d+(?:[.,]\d+)?)\s*g/i),q:1,m:nowMeal()};
+}
+function loadOcr(){return window.Tesseract?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=ok;s.onerror=no;document.head.append(s)})}
+async function runOcr(file){
+ ocrBusy=true;ocr=null;ocrMsg="Reading the label. The first time it downloads about 10 MB, so it can take a minute.";render();
+ try{await loadOcr();const r=await Tesseract.recognize(file,"eng");ocr=parseLabel(r.data.text);
+  ocrMsg=ocr.kcal===""?"I could not find the calories. Fill in the numbers from the label below.":"Check these numbers against the label, then add."}
+ catch(e){ocr=parseLabel("");ocrMsg="The label reader could not load (it needs internet the first time). Type the numbers from the label below."}
+ ocrBusy=false;render();
+}
+function ocrUI(){
+ const v=ocr,num=(id,l,x)=>`<label>${l}<input id="${id}" type="number" min="0" step="any" inputmode="decimal" value="${x}"></label>`;
+ return`<label class="scan ${ocrBusy?"busy":""}">${ocrBusy?"Reading…":"Scan a nutrition label"}<input type="file" id="ocrphoto" accept="image/*" ${ocrBusy?"disabled":""}></label>
+ <div class="mute">Free and private: the photo is read on your device. It works best on a flat, sharp, well-lit label.</div><div role="status">${esc(ocrMsg)}</div>
+ ${v?`<form id="ocrform" class="grid"><label style="grid-column:1/-1">Food name<input id="o_n" maxlength="60" value="${esc(v.name)}" required></label><label style="grid-column:1/-1">Serving size on label<input id="o_s" maxlength="40" value="${esc(v.serving)}"></label>
+ ${num("o_k","Calories per serving",v.kcal)}${num("o_p","Protein (g)",v.p)}${num("o_c","Carbs (g)",v.c)}${num("o_f","Fat (g)",v.f)}${num("o_q","Servings eaten",v.q)}
+ <label>Meal<select id="o_m">${MEALS.map(m=>`<option ${m===v.m?"selected":""}>${m}</option>`).join("")}</select></label><button class="primary" style="grid-column:1/-1">Add to my diary</button></form>`:""}`;
+}
+document.addEventListener("change",e=>{if(e.target.id==="ocrphoto"){const f=e.target.files[0];if(f&&ready&&!ocrBusy)runOcr(f)}});
+document.addEventListener("submit",e=>{if(e.target.id!=="ocrform")return;e.preventDefault();
+ const x=id=>$("#"+id).value,q=+x("o_q")||1,p=(+x("o_p")||0)*q,c=(+x("o_c")||0)*q,f=(+x("o_f")||0)*q,kc=x("o_k")===""?p*4+c*4+f*9:+x("o_k")*q,r=n=>Math.round(n*10)/10;
+ const s=x("o_s");day().food.push({n:"Label: "+x("o_n")+(s?", serving "+s:"")+(q===1?"":" × "+q),p:r(p),c:r(c),f:r(f),k:Math.round(kc),m:x("o_m")});
+ ocr=null;ocrMsg="Added to your diary.";render();save("day")});
 function home(){
  const q=quests(today),n=score(today),x=stats(),level=Math.floor(x.xp/500)+1,into=x.xp%500;
  const badges=[["🍔","First bite","Log your first food",x.foods>=1],["🔥","On fire","3-day streak",x.best>=3],["⚡","Unstoppable","7-day streak",x.best>=7],["👑","Habit king","30-day streak",x.best>=30],["💪","Mover","10 workout days",x.workouts>=10],["🥚","Protein pro","Protein goal 5 times",x.protein>=5],["⭐","First kilo","1 kg down",x.lost>=.99],["🏆","High five","5 kg down",x.lost>=4.99]];
@@ -461,7 +505,7 @@ function cheer(){
 function render(){
  cheer();
  const h=$("#headpic");h.hidden=!avatar;if(avatar)h.src=avatar;
- $("#nav").innerHTML=[["home","Home"],["today","Diary"],["coach","Coach"],["exercise","Exercise"],["progress","Weight"],["me","Profile"]].map(([k,n])=>`<button data-tab="${k}" aria-selected="${tab===k}">${n}</button>`).join("");
+ $("#nav").innerHTML=[["home","Home","🏠"],["today","Diary","🍽️"],["coach","Coach","💬"],["exercise","Exercise","💪"],["progress","Weight","⚖️"],["me","Profile","👤"]].map(([k,n,i])=>`<button data-tab="${k}" aria-selected="${tab===k}" aria-label="${n}" title="${n}"><span aria-hidden="true">${i}</span><span class="lbl">${n}</span></button>`).join("");
  const typed=["fn","fp","fc","ff"].map(i=>[i,$("#"+i)?.value]);
  $("#view").innerHTML={home,today:today_,coach:coachView,exercise,progress,me:()=>me()+settings()}[tab]();
  if(scanning)typed.forEach(([i,v])=>{if(v&&$("#"+i))$("#"+i).value=v});
